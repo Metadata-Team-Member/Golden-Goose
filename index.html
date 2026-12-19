@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Golden Goose — Sustainable Yield vs Over-Extraction</title>
+  <meta name="description" content="A 3D visual story about the Goose That Laid the Golden Eggs: why caring for the source of value beats trying to take everything at once.">
+  <meta name="theme-color" content="#0a111d">
+  <link rel="canonical" href="https://goose.proteastar.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://goose.proteastar.com/">
+  <meta property="og:title" content="The Golden Goose — Sustainable Yield vs Over-Extraction">
+  <meta property="og:description" content="Watch how steady stewardship compounds value over time, while trying to grab every golden egg at once stalls the stream for good.">
+  <meta property="og:image" content="https://goose.proteastar.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Golden Goose — Sustainable Yield vs Over-Extraction">
+  <meta name="twitter:description" content="A modern 3D visual explainer of Aesop's fable and the P/PC balance between output and capability.">
+  <meta name="twitter:image" content="https://goose.proteastar.com/og-card.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to playback controls</a>
+  <main class="exhibit">
+    <header class="intro">
+      <div class="title-row">
+        <div>
+          <h1>The Golden Goose</h1>
+          <p class="lede">Protect what creates the value — or squeeze it dry for a single rush.</p>
+        </div>
+        <button type="button" class="btn ghost compact" id="reset-cam" title="Reset 3D camera angle (R)">Reset view</button>
+      </div>
+    </header>
+
+    <section class="stage" aria-labelledby="scene-title">
+      <h2 id="scene-title" class="sr-only">3D animated scene of the Golden Goose sanctuary</h2>
+
+      <div class="hud" aria-label="Live system gauges">
+        <div class="metric" id="metric-pc" data-state="healthy">
+          <div class="metric-head">
+            <span class="metric-icon" id="pc-icon" aria-hidden="true">★</span>
+            <span class="metric-label">Capability (PC)</span>
+            <span class="metric-badge" id="pc-badge">Thriving</span>
+          </div>
+          <div class="metric-bar-row">
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill pc-fill" id="pc-bar"></div></div>
+            <strong class="metric-val" id="pc-val">95%</strong>
+          </div>
+        </div>
+
+        <div class="metric" id="metric-p" data-state="steady">
+          <div class="metric-head">
+            <span class="metric-icon" aria-hidden="true">◆</span>
+            <span class="metric-label">Golden Eggs (P)</span>
+            <span class="metric-badge" id="p-badge">Steady</span>
+          </div>
+          <div class="metric-bar-row">
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill p-fill" id="p-bar"></div></div>
+            <strong class="metric-val" id="p-val">0</strong>
+          </div>
+        </div>
+
+        <div class="metric" id="metric-rate" data-state="steady">
+          <div class="metric-head">
+            <span class="metric-icon" id="rate-icon" aria-hidden="true">●</span>
+            <span class="metric-label">Extraction Pace</span>
+            <span class="metric-badge" id="rate-badge">Sustainable</span>
+          </div>
+          <div class="metric-bar-row">
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill rate-fill" id="rate-bar"></div></div>
+            <strong class="metric-val" id="rate-val">1×</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewport loading" id="viewport" role="img" aria-label="3D Golden Goose sanctuary with nest, care station, extraction throttle, and golden egg vault" aria-describedby="scene-desc">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div class="stage-hint" id="stage-hint" aria-hidden="true">Drag to orbit · Scroll to zoom</div>
+        <div class="compare-banner" id="compare-banner" hidden aria-hidden="true">
+          <div class="compare-col extract-col">
+            <span class="compare-tag">✕ Extract All Now</span>
+            <strong>11 eggs · Stalled at 0%</strong>
+          </div>
+          <div class="compare-col steward-col">
+            <span class="compare-tag">★ Steward &amp; Compound</span>
+            <strong>38+ eggs · Thriving at 96%</strong>
+          </div>
+        </div>
+        <p class="loading-note" aria-hidden="true">Preparing the sanctuary…</p>
+      </div>
+      <p id="scene-desc" class="sr-only"></p>
+
+      <div class="caption" aria-live="polite">
+        <p id="cap" class="cap">
+          <strong class="key" id="cap-key">Act 1 · The Steady Stream</strong>
+          <span id="cap-text">A cared-for goose produces one gleaming golden egg each cycle — modest today, reliable tomorrow.</span>
+        </p>
+      </div>
+    </section>
+
+    <div class="playback" id="controls">
+      <button type="button" class="btn primary" id="play">
+        <span id="play-icon" class="glyph play" aria-hidden="true"></span>
+        <span id="play-label">Play</span>
+      </button>
+      <button type="button" class="btn ghost" id="restart">Restart</button>
+      <label class="seek">
+        <span class="sr-only">Story position</span>
+        <input id="seek" type="range" min="0" max="92000" step="100" value="0">
+      </label>
+      <span class="time" id="time" aria-hidden="true">0:00 / 1:32</span>
+    </div>
+
+    <nav class="chapters" aria-label="Story chapters">
+      <ol id="chips"></ol>
+    </nav>
+
+    <section class="parallels" aria-labelledby="parallels-title">
+      <div class="parallels-head">
+        <h2 id="parallels-title">Where the Golden Goose shows up today</h2>
+        <p>Stephen Covey called this the <strong>P/PC Balance</strong>: <strong>P</strong> is Production (the golden eggs) and <strong>PC</strong> is Production Capability (the goose). Lasting results depend on tending both.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-kicker"><span aria-hidden="true">◆</span> Capital &amp; Savings</div>
+          <h3>Spend the yield, not the principal</h3>
+          <p>Living off steady returns lets an investment compound for decades. Raiding the core balance for a quick thrill drains future income.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker"><span aria-hidden="true">★</span> People &amp; Teams</div>
+          <h3>Sustainable pace beats burnout</h3>
+          <p>Demanding tenfold output overnight spikes one week's numbers while exhausting the people who make every future week possible.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker"><span aria-hidden="true">▲</span> Products &amp; Trust</div>
+          <h3>Don't gouge loyal customers</h3>
+          <p>Cutting quality or adding hidden fees can lift a single quarter's profit, but once trust breaks, people rarely return.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker"><span aria-hidden="true">●</span> Skills &amp; Systems</div>
+          <h3>Schedule upkeep before breakdown</h3>
+          <p>Skipping rest, learning, or maintenance buys a few extra hours today at the cost of a full stop tomorrow.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="keys">Keys: <kbd>Space</kbd> or <kbd>K</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step 4s · <kbd>[</kbd> <kbd>]</kbd> switch chapter · <kbd>Home</kbd> <kbd>End</kbd> jump to start/end · <kbd>R</kbd> reset camera.</p>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
